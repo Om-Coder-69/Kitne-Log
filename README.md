@@ -16,7 +16,7 @@ A fun calculator that estimates how many people in India match your partner wish
 
 ## Run it
 
-Open `index.html` in any browser. There is nothing to install or build. Fonts load from Google Fonts.
+Just go to : 
 
 To host it free: repository **Settings → Pages → Deploy from a branch → main / (root)**.
 
