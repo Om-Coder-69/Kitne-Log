@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitne Log? India standards calculator</title>
+<meta name="claude:search" content="A calculator that estimates how many Indian men or women match a set of partner preferences such as age, height and income. A grid of 1,000 dots shows the share. Also known as a standards or delusion calculator.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Bungee&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f8;--ink:#17204a;--mute:#55608a;--hit:#d6336c;--dot:#c5cbe0;--card:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12162b;--ink:#e8ebff;--mute:#a3abd0;--hit:#ff6b9d;--dot:#333b63;--card:#1b2140;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12162b;--ink:#e8ebff;--mute:#a3abd0;--hit:#ff6b9d;--dot:#333b63;--card:#1b2140;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 'Baloo 2',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:20px;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+header{grid-column:1/-1}h1{font-size:2.6rem;line-height:1.1;margin:0;font-weight:800}p{margin:6px 0;color:var(--mute)}
+section{background:var(--card);border-radius:14px;padding:18px}
+label{display:block;margin-bottom:12px}select,input[type=range]{width:100%;accent-color:var(--hit)}
+select,input[type=number]{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--dot);border-radius:8px;padding:6px}
+input[type=number]{width:72px}input[type=checkbox]{accent-color:var(--hit)}
+#big{font-size:3.2rem;font-weight:800;color:var(--hit);line-height:1.1}
+canvas{width:100%;margin-top:8px}small{color:var(--mute)}
+body{background-image:radial-gradient(var(--dot) 1.5px,transparent 1.5px);background-size:22px 22px}
+h1{font:400 clamp(2.6rem,10vw,4.6rem)/1.05 Bungee,sans-serif;color:var(--hit);text-shadow:4px 4px 0 #ffc21a}
+section{border:3px solid var(--ink);box-shadow:7px 7px 0 #ffc21a}
+#verdict{font-size:1.25rem;color:var(--ink);font-weight:800}
+footer{grid-column:1/-1;text-align:center;padding:8px}footer b{color:var(--hit)}
+</style></head><body><main>
+<header><h1>Kitne log?</h1><p>Crush wishlist banao. Phir reality se milo. 💅🕺</p><p>See how many people in India match your partner wishlist. Inspired by <a href="https://igotstandardsbro.com/" target="_blank" rel="noopener" style="color:inherit">igotstandardsbro.com</a>.</p><p><b>Disclaimer:</b> made just for fun. The data and results could be wrong, so don’t take them seriously.</p><p><b>India only:</b> this uses Indian data, so results won’t apply to other countries. 🇮🇳</p></header>
+<section>
+<label>Looking for <select id="g"><option value="m">A man</option><option value="f">A woman</option></select></label>
+<label>Age <input type="number" id="a1" min="18" max="45" value="18"> to <input type="number" id="a2" min="18" max="45" value="23"></label>
+<label>Minimum height: <b id="hv"></b><input type="range" id="h" min="140" max="190" value="170"></label>
+<label>Minimum monthly income: <b id="iv"></b><input type="range" id="inc" min="0" max="14" value="0"></label>
+<label><input type="checkbox" id="single" checked> Never married</label>
+<label>Religion <select id="rel"><option value="1">Any</option><option value=".798">Hindu</option><option value=".142">Muslim</option><option value=".023">Christian</option><option value=".017">Sikh</option><option value=".007">Buddhist</option><option value=".004">Jain</option></select></label>
+<label><input type="checkbox" id="clg"> Studying in college (ages 18–23)</label>
+<label><input type="checkbox" id="vir"> Virgin (never had sex, self-reported)</label>
+<label><input type="checkbox" id="grad"> Studied till Class 12 or beyond</label>
+<label><input type="checkbox" id="veg"> Never eats meat, chicken or fish</label>
+<label><input type="checkbox" id="fit"> Not overweight (BMI under 25)</label>
+<label><input type="checkbox" id="tob"> No tobacco</label>
+<label><input type="checkbox" id="alc"> No alcohol</label>
+</section>
+<section aria-live="polite"><div id="big"></div><p id="txt"></p><canvas id="c" width="400" height="250" role="img" aria-label="Share of matches out of 1,000 people"></canvas><p id="verdict"></p></section>
+<section style="grid-column:1/-1"><details><summary><b>Sources and fine print</b> (for the doubters)</summary><ul><li><a href="https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=126326" target="_blank" rel="noopener" style="color:inherit">Religion: Census 2011 (PIB release)</a>: Hindu 79.8%, Muslim 14.2%, Christian 2.3%, Sikh 1.7%, Buddhist 0.7%, Jain 0.4% of total population.</li><li><a href="https://dhsprogram.com/pubs/pdf/OF43/India_National_Fact_Sheet.pdf" target="_blank" rel="noopener" style="color:inherit">Tobacco, alcohol, BMI: NFHS-5 India fact sheet</a>: Age 15+: tobacco men 38.0%, women 8.9%; alcohol men 18.8%, women 1.3%. BMI 25 or more (age 15–49): men 22.9%, women 24.0%.</li><li><a href="https://healthnutritionindia.in/reports/documents/35/NFHS-5_INDIA_REPORT.pdf" target="_blank" rel="noopener" style="color:inherit">Schooling: NFHS-5 India report</a>: 12 or more years of schooling, age 15–49: men 32%, women 26%.</li><li><a href="http://www.indpaedia.com/ind/index.php/Vegetarianism:_India" target="_blank" rel="noopener" style="color:inherit">Diet: NFHS-5, as compiled by Indpaedia (secondary source)</a>: Never eat fish, chicken or meat: men 16.6%, women 29.4%. Eggs are treated inconsistently between summaries.</li><li><a href="https://geneticsmr.com/index.php/gmr/article/download/6728/4276/15326" target="_blank" rel="noopener" style="color:inherit">Height: study of NFHS rounds (Genetics and Molecular Research)</a>: Cites about 165 cm for men and 152 cm for women. The calculator uses 165.3 and 152.6 with an assumed spread of 7 and 6.4 cm.</li><li><a href="https://competitiveness.in/wp-content/uploads/2025/04/Report_Labour_markets_Income_Inequality_in_India_Web_version.pdf" target="_blank" rel="noopener" style="color:inherit">Income: Institute for Competitiveness, PLFS analysis</a>: 2023–24: top 10% earn at least ₹32,000 a month, top 1% at least ₹75,000. Other income points are estimates.</li><li><a href="https://www.iipsindia.ac.in/sites/default/files/Report_Youth_in_India_An_NFHS_based_Study_2021.pdf" target="_blank" rel="noopener" style="color:inherit">Marital status: IIPS, Youth in India (NFHS-4, 2015–16)</a>: Never married at age 20–24: men 75.3%, women 33.6%. The calculator applies this to ages 21–24; other ages are estimates.</li><li><a href="https://mospi.gov.in/sites/default/files/publication_reports/Youth_in_India_2022.pdf" target="_blank" rel="noopener" style="color:inherit">College enrolment: MoSPI, Youth in India 2022</a>: Gross enrolment ratio in higher education, ages 18–23, 2019–20: men 26.9%, women 27.3%. Used as an approximate share in college.</li><li><a href="https://biomedcentral-contraceptionmedicine.publicaciones.saludcastillayleon.es/articles/10.1186/s40834-024-00334-3" target="_blank" rel="noopener" style="color:inherit">Never had sex: NFHS-4 figures quoted in Contraception and Reproductive Medicine</a>: 2015–16: 16% of never-married men and 3% of never-married women reported ever having sex. The calculator counts 84% and 97% of never-married people. Self-reported, so likely inaccurate.</li></ul><p>Estimates with no cited survey: never-married share outside ages 21–24, share of people earning (men 75%, women 30%), women’s income relative to men’s, population by age, height spread, and the income curve between the cited points. Filters are multiplied as if independent, which they are not. Religion shares are from 2011 and cover all ages.</p></details></section>
+<footer><p>“She wants 6 feet and ₹3 lakh. He wants a fair, homely CEO who makes round rotis. Both are still single.”</p><p>Made by <b>Om Mittal</b></p></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+// share of earners at or above each monthly income; points between anchors are interpolated
+const PTS=[[5000,.9],[15000,.45],[32000,.1],[75000,.01],[150000,.0025],[300000,.0005],[500000,.00015]];
+const STEPS=[0,10000,15000,20000,25000,32000,40000,50000,60000,75000,100000,150000,200000,300000,500000];
+function share(v){let i=1;while(i<PTS.length-1&&v>PTS[i][0])i++;const [x1,y1]=PTS[i-1],[x2,y2]=PTS[i];return Math.min(1,Math.exp(Math.log(y1)+Math.log(v/x1)/Math.log(x2/x1)*Math.log(y2/y1)))}
+const D={m:{mean:165.3,sd:7,earn:.75,inc:1,over:.229,tob:.38,alc:.188,grad:.32,veg:.166,single:[.95,.753,.42,.16,.06]},
+f:{mean:152.6,sd:6.4,earn:.3,inc:.55,over:.24,tob:.089,alc:.013,grad:.26,veg:.294,single:[.77,.336,.13,.05,.02]}};
+function tail(z){const t=1/(1+.2316419*Math.abs(z)),p=Math.exp(-z*z/2)*.39894*t*(.31938+t*(-.35656+t*(1.78148+t*(-1.82126+t*1.33027))));return z>0?p:1-p}
+function calc(){
+const d=D[$('g').value],h=+$('h').value,inc=STEPS[+$('inc').value];
+$('iv').textContent=inc?'₹'+inc.toLocaleString('en-IN'):'Any';
+let a=Math.min(45,Math.max(18,+$('a1').value||18)),b=Math.min(45,Math.max(18,+$('a2').value||45));if(a>b)[a,b]=[b,a];
+let pool=0,un=0;for(let y=a;y<=b;y++){const n=13e6-(y-18)*14e4;pool+=n;un+=n*d.single[y<21?0:y<25?1:y<30?2:y<35?3:4]}
+let s=tail((h-d.mean)/d.sd);
+if(inc)s*=d.earn*Math.min(1,share(inc)*(d.inc<1?d.inc:1));
+if($('single').checked)s*=un/pool;
+if($('clg').checked){let c=0;for(let y=a;y<=Math.min(b,23);y++)c+=13e6-(y-18)*14e4;s*=c/pool*($('g').value=='m'?.269:.273)}
+if($('vir').checked)s*=($('single').checked?1:un/pool)*($('g').value=='m'?.84:.97);
+if($('grad').checked)s*=d.grad;
+s*=+$('rel').value;
+if($('veg').checked)s*=d.veg;
+if($('fit').checked)s*=1-d.over;
+if($('tob').checked)s*=1-d.tob;
+if($('alc').checked)s*=1-d.alc;
+const inches=Math.round(h/2.54);
+$('hv').textContent=`${h} cm (${Math.floor(inches/12)}'${inches%12}")`;
+const pct=s*100,count=pool*s,who=$('g').value=='m'?'men':'women';
+$('big').textContent=pct<.001?'<0.001%':pct.toFixed(pct<1?3:1)+'%';
+$('txt').textContent=count<1?'Statistically, likely nobody in this age range.':`About ${count>=1e5?(count/1e5).toFixed(1)+' lakh':Math.round(count).toLocaleString('en-IN')} ${who} aged ${a}–${b}, ${s>.5?Math.round(s*10)+' in 10':'1 in '+Math.round(1/s).toLocaleString('en-IN')}.`;
+const m=$('g').value=='m';
+$('verdict').textContent=pct>20?'Bro, just step outside. 🚶':pct>5?'Reasonable. Mummy approves. 👍':pct>1?(m?'Madam, the shortlist is getting short. 👀':'Sir, have you met your own mirror? 🪞'):pct>.1?(m?'He exists. He is also not replying. 📵':'She exists. She has left you on seen. 📵'):'Unicorn alert. Please file a missing person report. 🦄';
+const x=$('c').getContext('2d'),css=getComputedStyle(document.documentElement),k=Math.round(s*1000);
+x.clearRect(0,0,400,250);
+for(let i=0;i<1000;i++){x.fillStyle=css.getPropertyValue(i<k?'--hit':'--dot');x.beginPath();x.arc(5+(i%40)*10,5+Math.floor(i/40)*10,3.5,0,7);x.fill()}
+}
+document.addEventListener('input',calc);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',calc);calc();
+</script></body></html>
