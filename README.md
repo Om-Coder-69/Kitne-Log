@@ -16,9 +16,8 @@ A fun calculator that estimates how many people in India match your partner wish
 
 ## Run it
 
-Just go to : 
+Just go to : https://om-coder-69.github.io/Kitne-Log/
 
-To host it free: repository **Settings → Pages → Deploy from a branch → main / (root)**.
 
 ## How it works
 
